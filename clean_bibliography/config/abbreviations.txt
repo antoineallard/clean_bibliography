@@ -66,6 +66,7 @@ Behav. Ecol.                                   Behavioral Ecology
 Behav. Ecol. Sociobiol.                        Behavioral Ecology and Sociobiology
 Behav. res. meth. instrum. comput.             Behavior Research Methods, Instruments, & Computers
 Behav. Res. Methods                            Behavior Research Methods
+Big Data Min. Anal.                            Big Data Mining and Analytics
 Bioinformatics                                 Bioinformatics
 Biol. Cybern.                                  Biological Cybernetics
 Biol. Psychiatry                               Biological Psychiatry

@@ -38,14 +38,15 @@ def create_obsidian_note(title, url, journal, year, filename):#, bibtexentry):
                            f'url: {url}\n'
                            f'journal: "{journal}"\n'
                            f'year: "{year}"\n'
-                           # f'bibentry: "{bibtexentry}"\n'
                             '---\n'
-                            '##### Notes\n'
+                            '### Notes\n'
                             '\n'
                             '\n'
-                           f'![[{filename}.pdf]]\n'
-                            '\n'
-                           f'![[{filename}.SM.pdf]]\n')
+                            '### Supplementary material\n'
+                            '```dataviewjs\n'
+                            'await dv.view("templates/script-supplementary");\n'
+                            '```\n'
+                           f'![[{filename}.pdf]]\n')
 
             file.write(file_content)
             print("Obsidian note created.")
@@ -95,6 +96,37 @@ def create_obsidian_note_arXiv(title, url, journal, year, filename):#, bibtexent
 
     else:
         print("Obsidian note already exists.")
+
+
+def create_obsidian_note_book(title, year, filename):#, bibtexentry):
+
+    notes_path = '/Users/allard/Library/Mobile Documents/iCloud~md~obsidian/Documents/science-notes/literature/literature-review'
+    if not os.path.isfile(f"{notes_path}/{filename}.md"):
+
+        title = title.replace("{", "").replace("}", "")
+
+        with open(f"{notes_path}/{filename}.md", "w") as file:
+
+            file_content = ('---\n'
+                            'aliases:\n'
+                           f'  - "{title}"\n'
+                            'tags:\n'
+                           f'title: "{title}"\n'
+                            'authors:\n'
+                           f'year: "{year}"\n'
+                           # f'bibentry: "{bibtexentry}"\n'
+                            '---\n'
+                            '##### Notes\n'
+                            '\n'
+                            '\n'
+                           f'![[{filename}.pdf]]\n')
+
+            file.write(file_content)
+            print("Obsidian note created.")
+
+    else:
+        print("Obsidian note already exists.")
+
 
 
 
@@ -312,7 +344,9 @@ for entry in bib._source_bib_database.entries:
         info.append(title)
         if edition != '':
             info.append(edition)
-        print('.'.join(info))
+        filename = '.'.join(info)
+        print(filename)
+        create_obsidian_note_book(entry['title'], year, filename)
 
     if entry_type == 'inproceedings':
         info = []
